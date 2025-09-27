@@ -1,0 +1,29 @@
+# Open the file "story.txt" in read mode
+myfile = ABopenfile("story.txt", False)
+
+# Confirm the program is running
+log("Hello World!")
+
+# Read and print the first character of the file
+firstCharacter = myfile.readat(1, 0)
+log("First character of the file is:", firstCharacter)
+
+# Read the entire file to calculate its length
+fullText = myfile.readat(-1, 0)
+lengthOfFile = len(fullText)
+log("Length of the file is:", lengthOfFile)
+
+# Read and print the last character of the file
+endPosition = lengthOfFile - 1
+lastCharacter = myfile.readat(1, endPosition)
+log("Last character of the file is:", lastCharacter)
+
+# Replace the word "lamb" with "LAMB" in the first sentence
+# We manually found that "lamb" starts at offset 27
+myfile.writeat("LAMB", 27)
+
+# Add a new sentence to the end of the file
+myfile.writeat("\nAnd the children loved the lamb as well.", lengthOfFile)
+
+# Close the file to save changes
+myfile.close()
